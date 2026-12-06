@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成谱 · 隐私政策</title>
+<style>
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background:#F4F7FB; color:#182431; margin:0; padding:0; line-height:1.8; }
+  .card { max-width: 760px; margin: 32px auto; background:#FFFFFF; border:1px solid #DCE4EF; border-radius:24px; padding:36px 44px; box-shadow:0 8px 28px rgba(9,72,231,.08); }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:1px; }
+  .sub { color:#6E7A8F; font-size:14px; margin-bottom:24px; }
+  h2 { font-size:18px; margin:28px 0 8px; padding-left:12px; border-left:4px solid #0948E7; }
+  p, li { font-size:15px; color:#3A4454; }
+  ul { padding-left:22px; }
+  strong { color:#182431; }
+  .box { background:#EEF3FE; border-radius:12px; padding:14px 18px; margin:16px 0; }
+  .foot { margin-top:34px; padding-top:14px; border-top:1px dashed #DCE4EF; color:#6E7A8F; font-size:13px; }
+  a { color:#0948E7; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>成谱 · 隐私政策</h1>
+  <div class="sub">更新日期：2026 年 12 月 6 日 · 生效日期：2026 年 12 月 6 日 · v1.3.2</div>
+
+  <p>本政策适用于 HarmonyOS 应用市场名称为「成谱」的应用（包名 <strong>com.rootrd.pickscore</strong>）。开发者：rootrd。</p>
+  <p>「成谱」是一款把音频转换成可编辑乐谱（钢琴卷帘 / 吉他六线谱）的本地工具。识别过程全部在设备端完成，音频不会上传到开发者服务器。</p>
+
+  <div class="box">
+    <strong>一句话说明：</strong>本应用会处理你主动录制或主动导入的音频，用于生成乐谱。这些音频只保存在本机，不上传、不共享、不出售。你不使用录音/导入功能时，应用不会采集任何音频。
+  </div>
+
+  <h2>一、我们处理哪些信息</h2>
+  <p>本应用只在本机处理你主动提供的内容，具体如下：</p>
+  <ul>
+    <li><strong>音频 / 录音（属于个人信息）：</strong>你点击「开始录音扒谱」时通过麦克风录制的音频，或你通过系统文件选择器主动导入的音频文件（WAV 等）。用途仅为音高识别与乐谱生成。</li>
+    <li><strong>识别结果：</strong>由上述音频生成的音符、钢琴卷帘、吉他六线谱、估算 BPM 与调性。</li>
+    <li><strong>本机设置：</strong>主要乐器、识别灵敏度、音域范围、最短音符时长、节拍量化、是否只输出主旋律等参数。</li>
+    <li><strong>导出文件：</strong>你主动导出的 MIDI 文件与文本六线谱。</li>
+  </ul>
+  <p>本应用<strong>不收集</strong>：账号信息（无登录）、通讯录、短信、通话记录、位置信息、剪贴板、设备标识符（IMEI/OAID 等）、应用使用行为统计。</p>
+
+  <h2>二、信息如何被使用</h2>
+  <p>上述内容只用于实现本地功能：音频转谱、主旋律提取、音符编辑与校对、节拍网格估算、试听合成、乐谱导出。</p>
+  <p>本应用<strong>不进行用户画像、广告投放、行为分析</strong>，也不把你的音频或乐谱用于训练任何模型。</p>
+
+  <h2>三、音频是否上传或共享</h2>
+  <ul>
+    <li>音频识别使用的模型（Spotify Basic Pitch）随应用打包在本地，推理在设备端运行。</li>
+    <li>应用<strong>不会将音频、识别结果或导出文件上传到开发者服务器</strong>，也<strong>不向任何第三方共享、转让或公开</strong>。</li>
+    <li>应用不接入广告、统计、登录、支付或第三方数据 SDK。</li>
+  </ul>
+
+  <h2>四、权限说明</h2>
+  <ul>
+    <li><strong>麦克风（ohos.permission.MICROPHONE）：</strong>仅在你点击「开始录音扒谱」时申请并使用，用于采集要转谱的音频。不在后台录音，不申请时不影响导入音频与其他功能。</li>
+    <li><strong>网络（ohos.permission.INTERNET）：</strong>仅用于让内置的识别模型运行环境（WebView + ONNX Runtime Web）从应用自身的安装包内读取本地模型文件，页面地址为应用内本地域名 <code>https://pickscore.local/</code>，由应用拦截后本地返回。<strong>该过程不产生任何外部网络请求</strong>。</li>
+    <li>导入音频、导出乐谱均通过 HarmonyOS 系统文件选择器完成，应用只获得你选中的文件。导出后的文件由你选择的系统应用或位置处理。</li>
+  </ul>
+
+  <h2>五、存储、保留与删除</h2>
+  <p>音频副本、识别结果与设置保存在本应用的应用沙箱内，默认仅本机可访问。为支持校对，应用会在内存中保留当前这一条识别结果对应的原始音频，退出结果页即释放，不写入长期存储。</p>
+  <p>你可以在应用内「曲库」中删除任意单条识别结果；卸载应用或清除应用数据会删除应用沙箱内的全部内容。本应用不提供云同步，因此不存在服务器端数据需要删除。</p>
+
+  <h2>六、第三方组件</h2>
+  <p>应用内置以下开源组件，均在设备本地运行，不发起网络请求、不收集数据：</p>
+  <ul>
+    <li>Spotify Basic Pitch（Apache 2.0）—— 音符识别模型；</li>
+    <li>ONNX Runtime Web（MIT）—— 模型推理运行时。</li>
+  </ul>
+
+  <h2>七、未成年人保护</h2>
+  <p>本应用是乐谱工具，不含社交、支付、广告或内容推荐功能，也不专门面向未成年人收集信息。未成年人应在监护人指导下使用。</p>
+
+  <h2>八、安全</h2>
+  <p>应用依托 HarmonyOS 应用沙盒隔离保存数据，识别与合成均在本机完成。请妥善保管设备与锁屏密码。</p>
+
+  <h2>九、政策更新与联系我们</h2>
+  <p>如功能或法规变化导致数据处理方式改变，我们会在应用内与本页面更新政策并注明日期，必要时重新征得你的同意。</p>
+  <p>联系渠道：应用商店详情页的开发者联系方式，或 <a href="https://github.com/rootrd">github.com/rootrd</a>。</p>
+
+  <div class="foot">成谱 · 端侧音频转谱 · 音频仅本机处理，不上传 · v1.3.2</div>
+</div>
+</body>
+</html>
